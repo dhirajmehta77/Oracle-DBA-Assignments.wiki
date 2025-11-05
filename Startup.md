@@ -1,12 +1,14 @@
 # Parameter & Passwordfile
 
-1. Create pfile from spfile to location '/home/oracle/init<sid.ora>'
+## 1. Create pfile from spfile to location '/home/oracle/init<sid.ora>'
 
 <pre>SQL> create pfile='/home/oracle/initmoon.ora' from spfile;
 
 File created.
 
 SQL></pre>
+<img width="533" height="64" alt="a1" src="https://github.com/user-attachments/assets/dc249b4b-4f00-4ca5-8528-faac4c168015" />
+
 > check physically
 <pre>[oracle@localhost ~]$ cd /home/oracle
 [oracle@localhost ~]$ ll
@@ -21,10 +23,14 @@ drwxr-xr-x. 2 oracle oracle    6 Jul 16 15:23 Public
 drwxr-xr-x. 2 oracle oracle    6 Jul 16 15:23 Templates
 drwxr-xr-x. 2 oracle oracle    6 Jul 16 15:23 Videos
 [oracle@localhost ~]$</pre>
+<img width="546" height="239" alt="a2" src="https://github.com/user-attachments/assets/bcbb4d59-7a67-4622-9ad0-70ffa340fade" />
 
-2. Create password file with sys password as oracle1 
+## 2. Create password file with sys password as oracle1 
 
-3. Create parameterfile in different location /u01 and start the DB to up and running condition
+null
+
+
+## 3. Create parameterfile in different location /u01 and start the DB to up and running condition
 
 
 <pre>SQL> create pfile='/u01/initmoon.ora' from spfile;
@@ -32,6 +38,8 @@ drwxr-xr-x. 2 oracle oracle    6 Jul 16 15:23 Videos
 File created.
 
 SQL> shutdown immediate</pre>
+<img width="455" height="63" alt="a3" src="https://github.com/user-attachments/assets/36af80b5-7d4e-4828-af4a-7ca8dda17af7" />
+
 > check physically
 <pre>[oracle@localhost ~]$ cd /u01
 [oracle@localhost u01]$ ll
@@ -39,6 +47,7 @@ total 4
 drwxr-xr-x. 4 oracle oinstall   40 Jul 17 20:31 app
 -rw-rw-r--. 1 oracle oracle   1094 Nov  5 14:30 initmoon.ora
 [oracle@localhost u01]$</pre>
+<img width="561" height="118" alt="a4" src="https://github.com/user-attachments/assets/e2238bbb-e057-4e4a-9809-9ee32bf07288" />
 
 > now start the databse with pfile
 
@@ -86,6 +95,7 @@ audit_trail			     string	 DB
 autotask_max_active_pdbs	     integer	 2
 awr_pdb_autoflush_enabled	     boolean	 FALSE
 awr_pdb_max_parallel_slaves	     integer	 10</pre>
+<img width="741" height="532" alt="a5" src="https://github.com/user-attachments/assets/4289dbff-22d0-4d42-90d3-a9e3cc6dfbd7" />
 
 > 2nd way 
 <pre>SQL> select num, name, type, value from v$parameter</pre>
@@ -131,6 +141,8 @@ SQL> show parameter open_cursors;
 NAME				     TYPE	 VALUE
 ------------------------------------ ----------- ------------------------------
 open_cursors			     integer	 300</pre>
+<img width="732" height="257" alt="a6" src="https://github.com/user-attachments/assets/a6b93e7d-932b-476c-b8aa-99acae64715c" />
+<img width="722" height="362" alt="a7" src="https://github.com/user-attachments/assets/581f32e8-ba7f-4f90-adb8-e4f9827b7ee2" />
 
 
 > SCOPE = SPFILE
@@ -180,6 +192,9 @@ job_queue_processes		     integer	 20
 log_archive_max_processes	     integer	 4
 processes			     integer	 400
 SQL></pre>
+<img width="718" height="299" alt="a8" src="https://github.com/user-attachments/assets/21a7ac0b-ba2e-4072-9d5a-e05837822e18" />
+<img width="718" height="344" alt="a9" src="https://github.com/user-attachments/assets/c5685743-0e2c-4bac-a520-5e283fef56ad" />
+<img width="719" height="406" alt="a10" src="https://github.com/user-attachments/assets/af5ff6e2-11ca-40ad-baf0-be39bd73165e" />
 
 > SCOPE = BOTH
 
@@ -222,6 +237,9 @@ NAME				     TYPE	 VALUE
 ------------------------------------ ----------- ------------------------------
 open_cursors			     integer	 500
 SQL></pre> 
+<img width="719" height="92" alt="a11" src="https://github.com/user-attachments/assets/24e0e4f0-2a93-4810-98dc-9df8a5209d5a" />
+<img width="476" height="65" alt="a12" src="https://github.com/user-attachments/assets/77daaae9-75f5-4fc1-a661-1e1df078012e" />
+<img width="716" height="461" alt="a13" src="https://github.com/user-attachments/assets/65625531-898d-48c9-aa7c-23fac8bfb3f2" />
 
 
 
@@ -252,6 +270,7 @@ SQL></pre>
  UPDATE_COMMENT 				    VARCHAR2(255)
  HASH						    NUMBER
  CON_ID 					    NUMBER</pre>
+<img width="735" height="422" alt="a14" src="https://github.com/user-attachments/assets/30902355-0e54-4cb7-8d8e-17fb8dced08c" />
 
 > in this view we check ISSES_MODIFIABLE column if it is showing FALSE=RESTART REQUIRED
 
@@ -270,6 +289,7 @@ license_max_sessions FALSE
 license_sessions_war FALSE
 ning
 long_module_action   FALSE</pre>
+<img width="485" height="292" alt="a15" src="https://github.com/user-attachments/assets/fa82dbee-e832-4d98-8093-9443d9627d97" />
 
 
 
@@ -293,6 +313,7 @@ ning
 long_module_action   IMMEDIATE
 instance_abort_delay IMMEDIATE
 _time</pre>
+<img width="805" height="281" alt="a16" src="https://github.com/user-attachments/assets/7e2c1919-4cb2-44c6-b719-39797d65b8d0" />
 
 
 8. How to check which parameter files cannot be changed?
