@@ -33,7 +33,7 @@ File created.
 
 SQL> shutdown immediate</pre>
 > check physically
-,pre>[oracle@localhost ~]$ cd /u01
+<pre>[oracle@localhost ~]$ cd /u01
 [oracle@localhost u01]$ ll
 total 4
 drwxr-xr-x. 4 oracle oinstall   40 Jul 17 20:31 app
@@ -226,6 +226,122 @@ SQL></pre>
 
 
 6. How to check which parameter files required DB bounce for the changes to get reflected
+
+> view to check paramaters 
+* in this view we need to look at the ISSYS_MODIFIABLE column in V$PARAMETER.
+
+<pre>SQL> desc v$parameter;
+ Name					   Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ NUM						    NUMBER
+ NAME						    VARCHAR2(80)
+ TYPE						    NUMBER
+ VALUE						    VARCHAR2(4000)
+ DISPLAY_VALUE					    VARCHAR2(4000)
+ DEFAULT_VALUE					    VARCHAR2(255)
+ ISDEFAULT					    VARCHAR2(9)
+ ISSES_MODIFIABLE				    VARCHAR2(5)
+ ISSYS_MODIFIABLE				    VARCHAR2(9)
+ ISPDB_MODIFIABLE				    VARCHAR2(5)
+ ISINSTANCE_MODIFIABLE				    VARCHAR2(5)
+ ISMODIFIED					    VARCHAR2(10)
+ ISADJUSTED					    VARCHAR2(5)
+ ISDEPRECATED					    VARCHAR2(5)
+ ISBASIC					    VARCHAR2(5)
+ DESCRIPTION					    VARCHAR2(255)
+ UPDATE_COMMENT 				    VARCHAR2(255)
+ HASH						    NUMBER
+ CON_ID 					    NUMBER</pre>
+
+> in this view we check ISSES_MODIFIABLE column if it is showing FALSE=RESTART REQUIRED
+
+
+<pre>SQL> select name, ISSES_MODIFIABLE from v$parameter;
+
+NAME		     ISSES_MODIFIABLE
+-------------------- --------------------
+lock_name_space      FALSE
+processes	     FALSE
+sessions	     FALSE
+timed_statistics     TRUE
+timed_os_statistics  TRUE
+resource_limit	     FALSE
+license_max_sessions FALSE
+license_sessions_war FALSE
+ning
+long_module_action   FALSE</pre>
+
+
+
+7.  How to check which parameter files can be changed dynamically?
+
+we need to look at the ISSYS_MODIFIABLE column in V$PARAMETER. if it is IMMEDIATE then change dynamically
+
+
+
+<pre>SQL> select name,ISSYS_MODIFIABLE from v$parameter WHERE issys_modifiable='IMMEDIATE';
+NAME		     ISSYS_MODIFIABLE
+-------------------- --------------------
+sessions	     IMMEDIATE
+timed_statistics     IMMEDIATE
+timed_os_statistics  IMMEDIATE
+resource_limit	     IMMEDIATE
+license_max_sessions IMMEDIATE
+license_sessions_war IMMEDIATE
+ning
+
+long_module_action   IMMEDIATE
+instance_abort_delay IMMEDIATE
+_time</pre>
+
+
+8. How to check which parameter files cannot be changed?
+
+
+* we need to look at the ISSYS_MODIFIABLE column in V$PARAMETER. if it is DEFERRED then can not be changed 
+
+<pre>SQL> select name,ISSYS_MODIFIABLE from v$parameter WHERE issys_modifiable='DEFERRED'; 
+
+NAME		     ISSYS_MODIFIABLE
+-------------------- --------------------
+backup_tape_io_slave DEFERRED
+s
+
+recyclebin	     DEFERRED
+session_cached_curso DEFERRED
+rs
+
+private_temp_table_p DEFERRED
+refix
+
+audit_file_dest      DEFERRED
+
+NAME		     ISSYS_MODIFIABLE
+-------------------- --------------------
+object_cache_optimal DEFERRED
+_size
+
+object_cache_max_siz DEFERRED
+e_percent
+
+sort_area_size	     DEFERRED
+sort_area_retained_s DEFERRED
+ize
+
+client_statistics_le DEFERRED
+
+NAME		     ISSYS_MODIFIABLE
+-------------------- --------------------
+vel
+
+olap_page_pool_size  DEFERRED
+
+11 rows selected.
+
+SQL></pre>
+<img width="785" height="537" alt="a17" src="https://github.com/user-attachments/assets/743b25c1-99a1-4f98-8fa7-28edec159c66" />
+
+
 
 
 
