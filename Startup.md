@@ -63,7 +63,7 @@ Database mounted.
 Database opened.
 SQL></pre>
 
-4. How to check all parameters associated with database
+## 4. How to check all parameters associated with database
 
 * there are two ways to check 
 <pre>SQL> show parameter;
@@ -101,7 +101,7 @@ awr_pdb_max_parallel_slaves	     integer	 10</pre>
 <pre>SQL> select num, name, type, value from v$parameter</pre>
 
 
-5. How to change specific parameters with Scope=both/spfile/memory
+## 5. How to change specific parameters with Scope=both/spfile/memory
 
 * Scope = MEMORY
 
@@ -243,7 +243,7 @@ SQL></pre>
 
 
 
-6. How to check which parameter files required DB bounce for the changes to get reflected
+## 6. How to check which parameter files required DB bounce for the changes to get reflected
 
 > view to check paramaters 
 * in this view we need to look at the ISSYS_MODIFIABLE column in V$PARAMETER.
@@ -293,7 +293,7 @@ long_module_action   FALSE</pre>
 
 
 
-7.  How to check which parameter files can be changed dynamically?
+## 7.  How to check which parameter files can be changed dynamically?
 
 we need to look at the ISSYS_MODIFIABLE column in V$PARAMETER. if it is IMMEDIATE then change dynamically
 
@@ -316,7 +316,7 @@ _time</pre>
 <img width="805" height="281" alt="a16" src="https://github.com/user-attachments/assets/7e2c1919-4cb2-44c6-b719-39797d65b8d0" />
 
 
-8. How to check which parameter files cannot be changed?
+## 8. How to check which parameter files cannot be changed?
 
 
 * we need to look at the ISSYS_MODIFIABLE column in V$PARAMETER. if it is DEFERRED then can not be changed 
