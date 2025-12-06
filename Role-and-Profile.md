@@ -7,7 +7,7 @@
 Role created.
 
 SQL></pre>
-<img width="242" height="105" alt="r1" src="https://github.com/user-attachments/assets/0f24e59c-f7c0-42f2-992b-cb3218edd095" />
+<img width="286" height="89" alt="r12" src="https://github.com/user-attachments/assets/1edf6b43-6513-47b5-9ad5-793b51f37f70" />
 
 ## 2. Grant Create session, create tablespace privs to role SHAR1
 
