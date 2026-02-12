@@ -306,6 +306,7 @@ SQL></pre>
 <img width="803" height="506" alt="r12" src="https://github.com/user-attachments/assets/66be3198-d14b-405f-9ac0-6c97d5d13cd0" />
 <img width="1357" height="297" alt="r13" src="https://github.com/user-attachments/assets/68a55486-4ca2-4607-b193-fbac1f75b54e" />
 <img width="727" height="102" alt="r14" src="https://github.com/user-attachments/assets/19a6e4e7-028d-4c78-a92a-51c94f025bbe" />
+
 * verify 
 <pre>[oracle@localhost PROD]$ ll
 total 2479872
@@ -338,23 +339,61 @@ total 2479872
 
 ## 1. commands to check expdp jobs status 
 
-## 2. How to start & stop expdp jobs 
+<img width="1256" height="109" alt="image" src="https://github.com/user-attachments/assets/f0f89858-f404-43f3-9d82-faea08d3b0bd" />
+
+## 2. How to start & stop expdp jobs
+
+### TO stop 
+* <img width="528" height="29" alt="image" src="https://github.com/user-attachments/assets/beb42893-dd01-4dfa-8afd-32781dd36541" />
+* <img width="682" height="492" alt="image" src="https://github.com/user-attachments/assets/19a8f31f-1bdd-4370-a387-1161ebae1e9b" />
+* <img width="1278" height="212" alt="image" src="https://github.com/user-attachments/assets/d8d44ff5-fb5f-4067-b077-f1fa38451f0e" />
+
+### TO start
+* <img width="812" height="238" alt="image" src="https://github.com/user-attachments/assets/333d1e17-a134-483d-981a-5b0b63c63ae3" />
+* <img width="647" height="32" alt="image" src="https://github.com/user-attachments/assets/3b61a5f4-97a4-4c6c-bf82-5d6de9caa47d" />
+* <img width="1280" height="113" alt="image" src="https://github.com/user-attachments/assets/7c217e1e-0a8d-4327-b128-0de545f48a91" />
+
 
 ## 3. How to kill expdp/impdp jobs 
+### First we have to check which job is running
+<img width="1278" height="115" alt="image" src="https://github.com/user-attachments/assets/686a8250-04f0-49bc-be16-8678f286986b" />
+<img width="767" height="255" alt="image" src="https://github.com/user-attachments/assets/b4620602-c455-47b7-b77f-87991f1dcfed" />
+<img width="562" height="151" alt="image" src="https://github.com/user-attachments/assets/1b05bef5-9a57-436f-a391-a0505776c082" />
+
+### Verify
+<img width="969" height="118" alt="image" src="https://github.com/user-attachments/assets/50978e25-be18-458d-86b5-62085cbfa698" />
 
 ## 4. How to export a schema from 12c and import in 19c
+NULL
 
 ## 5. How to take expdp of schemas & tables 
+### SCHEMA
+<img width="1211" height="625" alt="image" src="https://github.com/user-attachments/assets/5ab57ce8-3d91-4f10-bc88-ccc0938a4e7a" />
 
-## 6. How to take backup of data & metadata of specific schema
+### TABLE
+<img width="1273" height="420" alt="image" src="https://github.com/user-attachments/assets/299581cb-a143-4b20-ab56-351bc443d3f3" />
+
+## 6. How to take backup of data only of specific schema
+<img width="1309" height="424" alt="image" src="https://github.com/user-attachments/assets/68320ad2-90c2-4559-964c-f91c72ef19d8" />
 
 ## 7. How to take backup of only metadata of specific schema
+<img width="1314" height="428" alt="image" src="https://github.com/user-attachments/assets/354685ca-019c-420a-8eeb-309fade1e469" />
 
 ## 8. perform remap schema <HR:SHA> 
+
+
+
 
 ## 9. perform remap table <EMPLOYEE:EMPP>
 
 ## 10. How to run export/import backup via NOHUP
+<img width="1027" height="107" alt="image" src="https://github.com/user-attachments/assets/0bbd47ab-2bcd-4b18-96e3-97732941d608" />
+
+### OS Level Check
+<img width="622" height="64" alt="image" src="https://github.com/user-attachments/assets/554b284a-ea42-45ff-8cd5-5aeb14a84bb0" />
+
+### Check nohup.out File (Live Monitoring)
+<img width="823" height="347" alt="image" src="https://github.com/user-attachments/assets/e4cc2c84-9131-4c93-9742-82813dc3b600" />
 
 
 
